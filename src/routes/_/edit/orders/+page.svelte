@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
-	import { deriveOrderFromRelative, generateTsv } from '$lib/ordersTsv';
-	import Button from '$lib/Button.svelte';
+	import { deriveOrderFromRelative, generateTsv } from '#lib/ordersTsv.js';
+	import Button from '#lib/Button.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -55,9 +55,9 @@
 				onchange={(e: Event) => {
 					const val = (e.target as HTMLInputElement).value;
 					ordersDate = val;
-					const u = new URL($page.url);
+					const u = new URL(page.url.href);
 					u.searchParams.set('date', val);
-					goto(u.toString(), { keepFocus: true, noScroll: true, replaceState: true });
+					goto(u.toString(), { reset: false, replace: true });
 				}}
 			/>
 		</div>

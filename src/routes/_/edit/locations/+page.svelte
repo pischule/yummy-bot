@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import Button from '$lib/Button.svelte';
-	import Dialog from '$lib/Dialog.svelte';
+	import Button from '#lib/Button.svelte';
+	import Dialog from '#lib/Dialog.svelte';
 	import type { PageProps } from './$types.js';
 
 	let { data, form }: PageProps = $props();
@@ -65,9 +65,9 @@
 					<td colspan="3" class="empty-state">
 						<div class="empty-content">
 							<p>Локаций пока нет.</p>
-							<button class="text-link" onclick={() => (showAddDialog = true)}
-								>Добавить первую локацию</button
-							>
+							<button class="text-link" onclick={() => (showAddDialog = true)}>
+								Добавить первую локацию
+							</button>
 						</div>
 					</td>
 				</tr>

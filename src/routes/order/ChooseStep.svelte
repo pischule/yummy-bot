@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Button from '$lib/Button.svelte';
+	import Button from '#lib/Button.svelte';
 
 	interface Props {
 		items: Item[];
@@ -25,9 +25,9 @@
 				{#if item.qty > 0}
 					<Button flex sm onclick={() => onUpdateItemQty(item, -1)}>-</Button>
 				{/if}
-				<Button flex sm onclick={() => onUpdateItemQty(item, 1)}
-					>{item.qty === 0 ? 'Добавить' : '+'}</Button
-				>
+				<Button flex sm onclick={() => onUpdateItemQty(item, 1)}>
+					{item.qty === 0 ? 'Добавить' : '+'}
+				</Button>
 			</div>
 		</div>
 	{/each}

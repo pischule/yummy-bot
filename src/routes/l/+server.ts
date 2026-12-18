@@ -1,7 +1,6 @@
-import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { logger } from '$lib/server/logger';
-import { storeSessionToCookie, validateWebAppInitData } from '$lib/server/auth';
+import { logger } from '#lib/server/logger.js';
+import { storeSessionToCookie, validateWebAppInitData } from '#lib/server/auth.js';
 
 type Scope = {
 	roles: Role[];
@@ -35,16 +34,16 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
 		version = body.version;
 		platform = body.platform;
 	} catch {
-		return json({ ok: false }, { status: 400 });
+		return Response.json({ ok: false }, { status: 400 });
 	}
 
 	if (!initData) {
-		return json({ ok: false }, { status: 400 });
+		return Response.json({ ok: false }, { status: 400 });
 	}
 
 	const session = await validateWebAppInitData(initData, scope.roles);
 	if (session == null) {
-		return json({ ok: false }, { status: 401 });
+		return Response.json({ ok: false }, { status: 401 });
 	}
 
 	storeSessionToCookie(session, cookies, scope.cookiePath);
@@ -54,5 +53,5 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
 		'Mini-app login succeeded'
 	);
 
-	return json({ ok: true });
+	return Response.json({ ok: true });
 };

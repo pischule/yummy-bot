@@ -1,9 +1,9 @@
-import { db } from '$lib/server/db/store';
-import { messagesToDeleteTable } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/store.js';
+import { messagesToDeleteTable } from '#lib/server/db/schema.js';
 import { inArray, lt } from 'drizzle-orm';
-import { bot } from '$lib/server/bot';
-import { groupBy, sleep } from '$lib/server/utils';
-import { logger } from '$lib/server/logger';
+import { bot } from '#lib/server/bot.js';
+import { groupBy, sleep } from '#lib/server/utils.js';
+import { logger } from '#lib/server/logger.js';
 
 let messageDeletionTimer: NodeJS.Timeout | null = null;
 

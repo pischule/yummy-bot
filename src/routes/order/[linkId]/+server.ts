@@ -1,12 +1,12 @@
 import type { RequestHandler } from './$types';
-import * as bot from '$lib/server/bot';
+import * as bot from '#lib/server/bot.js';
 import { error } from '@sveltejs/kit';
-import { setName } from '$lib/server/database';
-import { logger } from '$lib/server/logger';
-import { authenticateUser } from '$lib/server/auth';
-import { getLocationByLinkId } from '$lib/server/location';
-import { getMenuFromLocation } from '$lib/server/menu';
-import { saveOrder } from '$lib/server/order';
+import { setName } from '#lib/server/database.js';
+import { logger } from '#lib/server/logger.js';
+import { authenticateUser } from '#lib/server/auth.js';
+import { getLocationByLinkId } from '#lib/server/location.js';
+import { getMenuFromLocation } from '#lib/server/menu.js';
+import { saveOrder } from '#lib/server/order.js';
 
 const usedNonces = new Set();
 

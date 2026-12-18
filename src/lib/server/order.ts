@@ -1,6 +1,6 @@
-import { ordersTable } from '$lib/server/db/schema';
+import { ordersTable } from '#lib/server/db/schema.js';
 import { db } from './db/store';
-import { APP_TZ } from '$lib/server/utils';
+import { APP_TZ } from '#lib/server/utils.js';
 import { and, eq, gte, lt } from 'drizzle-orm';
 
 export async function saveOrder(order: {

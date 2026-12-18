@@ -1,15 +1,9 @@
-import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
-
-vi.mock('$env/dynamic/private', () => ({
-	env: {
-		DB_URL: ':memory:'
-	}
-}));
+import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 
 import { db } from './db/store';
 import { ordersTable } from './db/schema';
 import { migrate } from 'drizzle-orm/libsql/migrator';
-import { saveOrder } from '$lib/server/order';
+import { saveOrder } from '#lib/server/order.js';
 
 describe('saveOrder', () => {
 	beforeAll(async () => {

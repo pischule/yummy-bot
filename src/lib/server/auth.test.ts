@@ -1,11 +1,9 @@
 import { createHash, createHmac } from 'crypto';
 import { describe, expect, it } from 'vitest';
-import { env } from '$env/dynamic/private';
+import { BOT_TOKEN } from '$app/env/private';
 import { validateWebAppInitData } from './auth';
 
-// In vitest, $env/dynamic/private is a snapshot of loadEnv (files override process.env),
-// so auth.ts sees the same value as env.BOT_TOKEN here — sign with that, not a hardcoded mock.
-const TOKEN = env.BOT_TOKEN ?? 'test-bot-token';
+const TOKEN = BOT_TOKEN;
 
 function buildInitData(overrides: Record<string, string> = {}): URLSearchParams {
 	const params = new URLSearchParams({

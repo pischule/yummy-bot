@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Button from '$lib/Button.svelte';
+	import Button from '#lib/Button.svelte';
 
 	let textareaText: string = '';
 
@@ -38,8 +38,10 @@
 <p>
 	<a
 		href="https://docs.google.com/spreadsheets/d/1Xver_uuh6sDZoi2XkI8695OFrP8Rzo-vs6qZoTPUl5k/edit?usp=sharing"
-		target="_blank">Шаблон</a
-	> с удобными формулами
+		target="_blank"
+	>
+		Шаблон
+	</a> с удобными формулами
 </p>
 
 <form onsubmit={handleSubmit}>

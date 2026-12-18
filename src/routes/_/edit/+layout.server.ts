@@ -1,10 +1,10 @@
-import { APP_TZ } from '$lib/server/utils';
-import { bot } from '$lib/server/bot';
-import { logger } from '$lib/server/logger';
-import { getLocations } from '$lib/server/location';
-import { getMenuFromLocation, isMenuPostedToday, menuItemsToDisplay } from '$lib/server/menu';
+import { APP_TZ } from '#lib/server/utils.js';
+import { bot } from '#lib/server/bot.js';
+import { logger } from '#lib/server/logger.js';
+import { getLocations } from '#lib/server/location.js';
+import { getMenuFromLocation, isMenuPostedToday, menuItemsToDisplay } from '#lib/server/menu.js';
 import type { LayoutServerLoad } from './$types';
-import { authenticateAdmin } from '$lib/server/auth';
+import { authenticateAdmin } from '#lib/server/auth.js';
 
 export const load: LayoutServerLoad = async ({ cookies, url }) => {
 	await authenticateAdmin(cookies, url.searchParams);

@@ -1,11 +1,11 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { authenticateAdmin } from '$lib/server/auth';
-import { logger } from '$lib/server/logger';
-import { sendMenuLink } from '$lib/server/menu-link';
-import { getLocationById } from '$lib/server/location';
-import { markMenuAsPosted, setMenuForLocation, type Menu } from '$lib/server/menu';
-import { type MenuItem } from '$lib/server/db/schema';
-import { parseMenuItem } from '$lib/server/menuItemParser';
+import { authenticateAdmin } from '#lib/server/auth.js';
+import { logger } from '#lib/server/logger.js';
+import { sendMenuLink } from '#lib/server/menu-link.js';
+import { getLocationById } from '#lib/server/location.js';
+import { markMenuAsPosted, setMenuForLocation, type Menu } from '#lib/server/menu.js';
+import { type MenuItem } from '#lib/server/db/schema.js';
+import { parseMenuItem } from '#lib/server/menuItemParser.js';
 import type { PageServerLoad, Actions } from './$types';
 
 function parseItems(data: FormData): MenuItem[] {

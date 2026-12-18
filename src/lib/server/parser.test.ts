@@ -1,7 +1,11 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { ordersToTsv } from './parser';
 
 import { orderByExample } from './parser';
+
+vi.mock('./location', () => ({
+	getLocations: vi.fn().mockResolvedValue([])
+}));
 
 describe('ordersToTsv', () => {
 	it('should parse old win format', async () => {

@@ -1,11 +1,11 @@
 import { fail } from '@sveltejs/kit';
-import { authenticateAdmin } from '$lib/server/auth';
+import { authenticateAdmin } from '#lib/server/auth.js';
 import {
 	addLocation,
 	deleteLocation,
 	getLocationByChatId,
 	updateLocation
-} from '$lib/server/location';
+} from '#lib/server/location.js';
 import type { Actions } from './$types';
 
 export const actions = {

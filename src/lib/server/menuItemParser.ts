@@ -1,4 +1,4 @@
-import { type MenuItem } from '$lib/server/db/schema';
+import { type MenuItem } from '#lib/server/db/schema.js';
 
 const PRICE_REGEX = /^(.*?)\s+(\d+(?:[.,]\d+)?)\s*(?:BYN)?$/;
 

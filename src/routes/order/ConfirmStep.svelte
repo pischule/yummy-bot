@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Button from '$lib/Button.svelte';
+	import Button from '#lib/Button.svelte';
 
 	interface Props {
 		items: Item[];
@@ -70,9 +70,9 @@
 			</li>
 		{/each}
 	</ul>
-	<Button type="submit" primary block disabled={sending}
-		>{sending ? 'Отправляю...' : 'Отправить'}</Button
-	>
+	<Button type="submit" primary block disabled={sending}>
+		{sending ? 'Отправляю...' : 'Отправить'}
+	</Button>
 </form>
 
 <style>

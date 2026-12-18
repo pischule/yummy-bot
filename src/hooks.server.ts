@@ -1,8 +1,8 @@
-import { validateConfig } from '$lib/server/config';
-import { runMigrations } from '$lib/server/db/migrate';
-import * as bot from '$lib/server/bot';
-import { scheduleOldLinkDeletion } from '$lib/server/menu-link';
-import { scheduleTrackedMessageDeletion } from '$lib/server/message-deletion';
+import { validateConfig } from '#lib/server/config.js';
+import { runMigrations } from '#lib/server/db/migrate.js';
+import * as bot from '#lib/server/bot.js';
+import { scheduleOldLinkDeletion } from '#lib/server/menu-link.js';
+import { scheduleTrackedMessageDeletion } from '#lib/server/message-deletion.js';
 
 validateConfig();
 await runMigrations();

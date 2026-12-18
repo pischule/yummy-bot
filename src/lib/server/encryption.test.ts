@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { decrypt, encrypt } from '$lib/server/encryption';
+import { decrypt, encrypt } from '#lib/server/encryption.js';
 
 describe('encryption', () => {
 	it('should encrypt and decrypt', () => {

@@ -1,7 +1,7 @@
-import { env } from '$env/dynamic/private';
+import { ADMIN_CHAT_IDS, COOKIE_ENCRYPTION_KEY } from '$app/env/private';
 
 function checkSessionEncryptionKey() {
-	const key = env.COOKIE_ENCRYPTION_KEY;
+	const key = COOKIE_ENCRYPTION_KEY;
 	if (key == null) {
 		throw new Error('COOKIE_ENCRYPTION_KEY is not set');
 	}
@@ -14,7 +14,7 @@ function checkSessionEncryptionKey() {
 export let adminChatIds: number[] = [];
 
 function checkAdminChatIds() {
-	const raw = env.ADMIN_CHAT_IDS;
+	const raw = ADMIN_CHAT_IDS;
 	if (raw == null || raw.trim() === '') {
 		adminChatIds = [];
 		return;

@@ -1,10 +1,8 @@
 import { type Cookies, error } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
-import { logger } from '$lib/server/logger';
-import { decrypt, encrypt } from '$lib/server/encryption';
-import { nextMidnight } from '$lib/server/utils';
-
-const { BOT_TOKEN, COOKIE_ENCRYPTION_KEY } = env;
+import { BOT_TOKEN, COOKIE_ENCRYPTION_KEY } from '$app/env/private';
+import { logger } from '#lib/server/logger.js';
+import { decrypt, encrypt } from '#lib/server/encryption.js';
+import { nextMidnight } from '#lib/server/utils.js';
 
 const tgUrlAuthTtlMilli = 60_000;
 const cookieName = 'session';

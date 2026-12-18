@@ -1,5 +1,5 @@
 import * as crypto from 'crypto';
-import { logger } from '$lib/server/logger';
+import { logger } from '#lib/server/logger.js';
 
 const ALGORITHM = 'chacha20-poly1305';
 const KEY_BYTE_LENGTH = 32;

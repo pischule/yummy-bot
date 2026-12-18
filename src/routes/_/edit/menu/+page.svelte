@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import type { PageProps } from './$types';
-	import Button from '$lib/Button.svelte';
+	import Button from '#lib/Button.svelte';
 
 	let { data, form }: PageProps = $props();
 
@@ -135,8 +135,7 @@
 Салат Цезарь
 Суп дня"
 				disabled={!data.selectedLocation}
-				bind:value={menuText}
-			></textarea>
+				bind:value={menuText}></textarea>
 		</div>
 
 		<div class="form-actions">

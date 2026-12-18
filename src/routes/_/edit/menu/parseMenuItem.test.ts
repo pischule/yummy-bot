@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { parseMenuItem, menuItemToString } from '$lib/server/menuItemParser';
+import { parseMenuItem, menuItemToString } from '#lib/server/menuItemParser.js';
 
 describe('parseMenuItem', () => {
 	it('returns item with no price when line has no number', () => {
@@ -83,7 +83,7 @@ describe('parseMenuItem with FEATURE_DISABLE_PRICE_PARSING', () => {
 	it('skips price parsing when FEATURE_DISABLE_PRICE_PARSING=true', async () => {
 		vi.resetModules();
 		process.env.FEATURE_DISABLE_PRICE_PARSING = 'true';
-		const { parseMenuItem: p } = await import('$lib/server/menuItemParser');
+		const { parseMenuItem: p } = await import('#lib/server/menuItemParser.js');
 		expect(p('Latte 5,50 BYN')).toEqual({ name: 'Latte 5,50 BYN', price: 0 });
 	});
 });

@@ -1,8 +1,8 @@
-import { APP_TZ } from '$lib/server/utils';
-import { type DbLocation, getLocationByLinkId } from '$lib/server/location';
-import { locationsTable, type MenuItem } from '$lib/server/db/schema';
-import { db } from '$lib/server/db/store';
-import { formatPrice } from '$lib/server/menuItemParser';
+import { APP_TZ } from '#lib/server/utils.js';
+import { type DbLocation, getLocationByLinkId } from '#lib/server/location.js';
+import { locationsTable, type MenuItem } from '#lib/server/db/schema.js';
+import { db } from '#lib/server/db/store.js';
+import { formatPrice } from '#lib/server/menuItemParser.js';
 import { eq } from 'drizzle-orm';
 
 export interface Menu {

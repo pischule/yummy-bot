@@ -1,5 +1,5 @@
-import { db } from '$lib/server/db/store';
-import { namesTable } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/store.js';
+import { namesTable } from '#lib/server/db/schema.js';
 import { eq } from 'drizzle-orm';
 
 export async function getName(id: string) {

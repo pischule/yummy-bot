@@ -1,9 +1,9 @@
 import { error } from '@sveltejs/kit';
-import { APP_TZ } from '$lib/server/utils';
-import { authenticateAdmin } from '$lib/server/auth';
-import { getOrders } from '$lib/server/order';
+import { APP_TZ } from '#lib/server/utils.js';
+import { authenticateAdmin } from '#lib/server/auth.js';
+import { getOrders } from '#lib/server/order.js';
 import type { PageServerLoad } from './$types';
-import { getLocationById } from '$lib/server/location';
+import { getLocationById } from '#lib/server/location.js';
 
 export const load: PageServerLoad = async ({ cookies, url }) => {
 	await authenticateAdmin(cookies);

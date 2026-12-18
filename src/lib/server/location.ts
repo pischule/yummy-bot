@@ -1,4 +1,4 @@
-import { db } from '$lib/server/db/store';
+import { db } from '#lib/server/db/store.js';
 import { locationsTable, menuLinkTable } from './db/schema';
 import { eq } from 'drizzle-orm';
 

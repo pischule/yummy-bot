@@ -1,6 +1,11 @@
-import { deriveOrderFromRelative, generateTsv, getAllItemNames, type Order } from '$lib/ordersTsv';
-import { getLocations } from '$lib/server/location';
-import { getMenuItemNames } from '$lib/server/utils';
+import {
+	deriveOrderFromRelative,
+	generateTsv,
+	getAllItemNames,
+	type Order
+} from '#lib/ordersTsv.js';
+import { getLocations } from '#lib/server/location.js';
+import { getMenuItemNames } from '#lib/server/utils.js';
 
 export async function ordersToTsv(rawText: string): Promise<string> {
 	const orders = parseOrders(rawText);

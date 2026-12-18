@@ -1,12 +1,10 @@
-import { env } from '$env/dynamic/private';
+import { APP_URL, BOT_PROXY, BOT_TOKEN } from '$app/env/private';
 import { SocksProxyAgent } from 'socks-proxy-agent';
 import { Bot, type CommandContext, Context } from 'grammy';
-import { logger } from '$lib/server/logger';
-import { adminChatIds } from '$lib/server/config';
-import { getMenuByLinkId } from '$lib/server/menu';
-import { trackMessageToDelete } from '$lib/server/message-deletion';
-
-const { BOT_TOKEN, BOT_PROXY, APP_URL } = env;
+import { logger } from '#lib/server/logger.js';
+import { adminChatIds } from '#lib/server/config.js';
+import { getMenuByLinkId } from '#lib/server/menu.js';
+import { trackMessageToDelete } from '#lib/server/message-deletion.js';
 
 export let bot: Bot;
 
@@ -38,6 +36,7 @@ export const sendOrder = async (order: Order, userId: number, chatId: string): P
 export async function getBotUsername(): Promise<string> {
 	if (bot.botInfo?.username) return bot.botInfo.username;
 	const me = await bot.api.getMe();
+	if (!me.username) throw new Error('Bot username is not set');
 	return me.username;
 }
 

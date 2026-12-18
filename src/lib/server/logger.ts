@@ -1,13 +1,12 @@
 import Pino from 'pino';
 
-const isDevMode = import.meta.env.DEV;
+async function createLogger() {
+	if (import.meta.env.DEV) {
+		const { default: pretty } = await import('pino-pretty');
+		return Pino(pretty());
+	}
 
-export const logger = Pino(
-	isDevMode
-		? {
-				transport: {
-					target: 'pino-pretty'
-				}
-			}
-		: {}
-);
+	return Pino();
+}
+
+export const logger = await createLogger();
